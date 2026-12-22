@@ -609,7 +609,7 @@
                         fixedMonths = pkg.months;
                         if (pkg.secondMonths) {
                             secondFixedRate = pkg.dynamicSecondRate
-                                ? Math.max(afterFixedRate - 0.9, fixedRate)
+                                ? Math.max(afterFixedRate - 0.5, fixedRate)
                                 : pkg.secondRate;
                             secondFixedMonths = pkg.secondMonths;
                         }
@@ -927,7 +927,7 @@
             if (purpose === 'general') {
                 notes.textContent = 'Lưu ý: Nhà ở có giá trị không quá 5 tỷ đồng: sàn lãi suất ưu đãi + 0,2%/năm. Nhận chuyển nhượng quyền sử dụng đất ở: sàn lãi suất ưu đãi + 0,3%/năm.';
             } else if (isCertifiedProjectPurpose(purpose)) {
-                notes.textContent = '12 tháng đầu: 9,5%/năm. 12 tháng tiếp theo: sàn lãi suất cho vay VNĐ mục đích mua BĐS tiêu dùng - 0,9%/năm, không thấp hơn lãi suất cố định năm đầu.';
+                notes.textContent = '12 tháng đầu: 9,9%/năm. 12 tháng tiếp theo: sàn lãi suất cho vay VNĐ mục đích mua BĐS tiêu dùng - 0,5%/năm, không thấp hơn lãi suất cố định năm đầu.';
             } else {
                 notes.textContent = '';
             }
@@ -966,7 +966,7 @@
                     const pkg = packageList.find(p => p.value === fixedPackage.value);
                     fixedRateDisplay = pkg
                         ? (pkg.secondMonths
-                            ? (pkg.months + 'm ' + pkg.rate.toFixed(2) + '%, ' + pkg.secondMonths + 'm ' + (pkg.dynamicSecondRate ? 'max(x - 0.90%, ' + pkg.rate.toFixed(2) + '%)' : pkg.secondRate.toFixed(2) + '%'))
+                            ? (pkg.months + 'm ' + pkg.rate.toFixed(2) + '%, ' + pkg.secondMonths + 'm ' + (pkg.dynamicSecondRate ? 'max(x - 0.50%, ' + pkg.rate.toFixed(2) + '%)' : pkg.secondRate.toFixed(2) + '%'))
                             : pkg.rate.toFixed(2) + '%')
                         : '';
                 }
@@ -1089,7 +1089,7 @@
                     const pkg = packageList.find(p => p.value === fixedPackage.value);
                     fixedRateDisplay = pkg
                         ? (pkg.secondMonths
-                            ? (pkg.months + 'm ' + pkg.rate.toFixed(2) + '%, ' + pkg.secondMonths + 'm ' + (pkg.dynamicSecondRate ? 'max(x - 0.90%, ' + pkg.rate.toFixed(2) + '%)' : pkg.secondRate.toFixed(2) + '%'))
+                            ? (pkg.months + 'm ' + pkg.rate.toFixed(2) + '%, ' + pkg.secondMonths + 'm ' + (pkg.dynamicSecondRate ? 'max(x - 0.50%, ' + pkg.rate.toFixed(2) + '%)' : pkg.secondRate.toFixed(2) + '%'))
                             : pkg.rate.toFixed(2) + '%')
                         : '';
                 }
@@ -1187,15 +1187,15 @@
             ],
         };
         const consumerPackages = [
-            { value: '6',  label: 'Cố định 6 tháng (9,2%/năm)',  rate: 9.2, months: 6 },
-            { value: '12', label: 'Cố định 12 tháng (9,5%/năm)', rate: 9.5, months: 12 },
-            { value: '18', label: 'Cố định 18 tháng (9,9%/năm)', rate: 9.9, months: 18 }
+            { value: '6',  label: 'Cố định 6 tháng (9,9%/năm)',  rate: 9.9, months: 6 },
+            { value: '12', label: 'Cố định 12 tháng (9,9%/năm)', rate: 9.9, months: 12 },
+            { value: '18', label: 'Cố định 18 tháng (10,2%/năm)', rate: 10.2, months: 18 }
         ];
         const certifiedProjectPackages = [
             {
                 value: '24',
-                label: 'Ưu đãi tối đa 24 tháng (12 tháng đầu 9,50%/năm; 12 tháng tiếp theo max(x - 0,90%, 9,50%/năm))',
-                rate: 9.5,
+                label: 'Ưu đãi tối đa 24 tháng (12 tháng đầu 9,9%/năm; 12 tháng tiếp theo max(x - 0,50%, 9,9%/năm))',
+                rate: 9.9,
                 months: 12,
                 secondMonths: 12,
                 dynamicSecondRate: true
